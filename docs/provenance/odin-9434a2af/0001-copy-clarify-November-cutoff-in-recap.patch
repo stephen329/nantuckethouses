@@ -1,0 +1,55 @@
+From 9434a2aff19f0bf9875ee067a57a9c9d7ccd4549 Mon Sep 17 00:00:00 2001
+From: Stephen Maury <stephen@maury.net>
+Date: Thu, 3 Dec 2026 10:06:32 -0500
+Subject: [PATCH] copy: clarify November cutoff in recap
+
+---
+ docs/work-records/nantucket-sales-motion-2026.md | 1 +
+ tools/nantucket-sales-motion/README.md           | 2 +-
+ tools/nantucket-sales-motion/render/app.js       | 5 +++--
+ 3 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/docs/work-records/nantucket-sales-motion-2026.md b/docs/work-records/nantucket-sales-motion-2026.md
+index a0f477d1e..ab85fedbc 100644
+--- a/docs/work-records/nantucket-sales-motion-2026.md
++++ b/docs/work-records/nantucket-sales-motion-2026.md
+@@ -41,6 +41,7 @@ Read-only Odin MLS checks on 2026-12-03 found 326 `sold` records in the inclusiv
+   - Comparison values are exported from Odin with the animation data; public copy is derived from those values rather than independently hard-coded.
+   - The sequence includes a concise opening, the complete chronological pin map, an apples-to-apples comparison with 2025 and 2024, a peak-month observation, and a final recap.
+   - A monthly-closing area graph reveals with the map timeline; it adds seasonality while the counter remains the cumulative measure.
++  - The final frame plainly says the release covers data through November, playfully acknowledges the Spotify trend, and promises full-year numbers after the holidays.
+   - The existing 326-event map and its geolocations remain unchanged.
+   - Comparison copy says what the data establishes without implying total-market coverage outside the Odin MLS feed.
+ - **Additional exclusions:** Assessor sales, December extrapolation, forecasts, inflation-adjusted claims, causal explanations, music licensing, and use of Spotify trademarks or trade dress.
+diff --git a/tools/nantucket-sales-motion/README.md b/tools/nantucket-sales-motion/README.md
+index 912be054e..07f3a2bdc 100644
+--- a/tools/nantucket-sales-motion/README.md
++++ b/tools/nantucket-sales-motion/README.md
+@@ -8,7 +8,7 @@ A deterministic, data-driven 4:5 motion graphic built from Odin's MLS feed. It d
+ 2. **0:03–0:19 — Let the year accumulate.** The date travels linearly from January 1 through November 30. Each MLS closing appears at its feed coordinate with a short ring and remains on the island. A restrained monthly-closing area graph reveals above the timeline to show seasonality without duplicating the cumulative counter.
+ 3. **0:19–0:23 — Put the total in context.** An apples-to-apples January–November comparison shows 2026 below 2025 but above 2024.
+ 4. **0:23–0:27 — Name the peak.** September receives a focused callout as the busiest month.
+-5. **0:27–0:30 — Recap.** The closing count and recorded MLS volume finish the story.
++5. **0:27–0:30 — Recap.** The closing count and recorded MLS volume finish the story, followed by a playful note that this release covers data through November and full-year numbers will follow after the holidays.
+ 
+ The vibrant palette and oversized typography create a contemporary “Wrapped” rhythm without copying Spotify trademarks or trade dress. Replace it with an approved public-brand palette only after the publishing brand is chosen; Odin itself is not a public brand.
+ 
+diff --git a/tools/nantucket-sales-motion/render/app.js b/tools/nantucket-sales-motion/render/app.js
+index 8d76ee79d..ecaefd0d3 100644
+--- a/tools/nantucket-sales-motion/render/app.js
++++ b/tools/nantucket-sales-motion/render/app.js
+@@ -414,8 +414,9 @@
+     label('MLS CLOSINGS', 72, 690, palette.white, 34);
+     headline([compactMoney.format(payload.comparisons.volume)], 62, 875, palette.cyan, 100, 105);
+     label('IN RECORDED MLS VOLUME', 68, 938, palette.white, 28);
+-    roundedRect(62, 1030, 820, 105, 52, palette.white);
+-    label('ONE ISLAND. THOUSANDS OF STORIES.', 100, 1098, palette.ink, 25);
++    roundedRect(62, 1012, 956, 148, 52, palette.white);
++    label('THROUGH NOVEMBER. WE HAD TO JOIN THE SPOTIFY TREND.', 100, 1070, palette.ink, 21);
++    label('FULL-YEAR NUMBERS AFTER THE HOLIDAYS.', 100, 1115, palette.ink, 21);
+     context.save();
+     context.globalAlpha *= 0.14 + local * 0.08;
+     context.translate(85, 280);
+-- 
+2.50.1 (Apple Git-155)
+
