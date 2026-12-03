@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light;
+  background: #ede8de;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  background: #ede8de;
+}
+
+canvas {
+  display: block;
+  width: min(100vw, calc(100vh * 0.8));
+  height: min(100vh, calc(100vw * 1.25));
+}

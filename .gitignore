@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# private local MLS motion exports (source tooling is versioned; row-level data is not)
+/tmp/nantucket-sales-motion-*/
+
 # next.js
 /.next/
 /out/
